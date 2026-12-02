@@ -2,20 +2,23 @@
   "id": "school-roster-reporting",
   "documentType": "Topic Reference",
   "status": "Draft",
+  "version": "v0.2.0",
   "interophubTopic": 77,
   "repository": "https://github.com/immregistries/school-roster-reporting",
   "license": "Content licensed CC BY 4.0",
   "navLabels": {
-    "status-and-scope": "Scope",
     "use-cases-and-exchange": "Use Cases",
     "information-model": "Information Model",
     "message-profile": "Message Profile",
     "processing-and-conformance": "Conformance",
+    "related-work": "Related Work",
     "working-decisions": "Decisions"
   },
   "comments": {
     "mode": "interophub",
     "hub": "https://informatics.immregistries.org/hub",
     "document": "school-roster-reporting"
-  }
+  },
+  "visibility": "public",
+  "hosting": "github-pages"
 }

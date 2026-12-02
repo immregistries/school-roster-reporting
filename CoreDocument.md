@@ -14,14 +14,13 @@ The authoritative source is in content/. Regenerate this reading copy with:
 
 ---
 
-# Status and Scope
+# Executive Summary
 
-> **Status:** Draft 0.1.0, a working draft for community discussion. Nothing in
-> this document is a published standard, an HL7 ballot, an implementation
-> guide, or a final decision. Its working decisions are starting points that
-> the community has not yet reviewed, and any of them may change.
-
-## In brief
+> **Status:** Working draft for community discussion, published to start that
+> discussion. Nothing in this document is a published standard, an HL7 ballot,
+> an implementation guide, or a final decision. Its working decisions are
+> starting points that the community has not yet reviewed, and any of them may
+> change. A small review group will take it up in January 2027.
 
 Schools know which school a student attends, the student's grade, and the
 identifier an education agency assigned to the student. Immunization
@@ -34,12 +33,42 @@ machine-readable. National HL7 v2 immunization guidance does not say how a
 school-side system reports roster information.
 
 This document sets out a candidate approach for reporting roster information
-from school-side systems to an IIS with HL7 v2.5.1: a small, explicit extension
-that adds roster information to the VXU defined by the national immunization
-messaging guide. It also frames the questions the approach has not yet answered, including how
-enrollment and grade periods and the school year are represented.
+from school-side systems to an IIS with HL7 v2.5.1: a small, explicit
+extension that adds roster information to the VXU defined by the national
+immunization messaging guide, Release 1.5. Its starting points are:
 
-## What this topic covers
+- **Roster information is an addition to the VXU.** A message that reports
+  roster information and no immunization is a roster-only VXU, using the base
+  guide's structure for an order with no vaccine administered.
+- **The submitting organization and the school are separate.** A district may
+  submit for many schools, so each student's school is identified in that
+  student's message, by a code from a named identifier system.
+- **The education-assigned student identifier supplements** the patient
+  identifiers a sender already uses, with its own type and assigning
+  authority.
+- **Grade is a coded value** from one agreed vocabulary that also covers
+  pre-kindergarten, kindergarten variants, ungraded, and unknown.
+- **Conformance starts at the HL7 message,** and an acknowledgment confirms
+  only the processing level it reports. It is not evidence that the IIS
+  matched the patient or stored the roster information.
+
+The main questions are still open and are listed in the appendix: whether a
+message reports current state, an event, or a bounded association; how
+enrollment periods, grade periods, and the school year are carried; how
+transfers, corrections, and duplicates are handled; which grade vocabulary,
+school identifier systems, and student identifier type to use; and which
+acknowledgment errors apply. Readers are invited to comment on the candidate
+profile, the examples, and the open questions.
+
+---
+
+# Scope
+
+This Topic Reference defines how roster information is communicated from
+school-side systems to an IIS with HL7 v2.5.1; it is not an HL7
+implementation guide or conformance profile.
+
+## In scope
 
 - The use cases and update semantics for reporting a student's school
   association, grade level, and education-assigned student identifier to an
@@ -49,37 +78,23 @@ enrollment and grade periods and the school year are represented.
 - Acknowledgment behavior and conformance expectations at the interface
   between the sender and the IIS.
 
-## What this topic does not cover
+## Out of scope
 
-This document defines how roster information is communicated. It does not
-define:
-
-- school data exchange more broadly, including returning immunization
+- School data exchange more broadly, including returning immunization
   histories or compliance status to schools, or querying an IIS for school or
-  grade (see [School Data Exchange](#related-work));
-- how an IIS matches patients or stores, applies, or keeps a history of roster
-  information;
-- how a school-side system produces source extracts or converts them to HL7;
-- who may send or receive roster information, or how exchanged information is
-  used, disclosed, or protected;
-- the meaning or representation of vaccine exemptions, which belong to the
-  [Vaccine Exemptions and Deferrals](#related-work) topic; or
-- transport and authentication. These are defined nationally, and roster
-  messages use the transport and authentication an IIS already uses for VXU
-  submissions.
-
-This document is not an HL7 implementation guide or conformance profile.
-
-## Related work
-
-| Work | Relationship to this work |
-|---|---|
-| [HL7 Version 2.5.1 Implementation Guide for Immunization Messaging, Release 1.5, and addendum](https://www.cdc.gov/iis/technical-guidance/hl7.html) | Base guide. Defines VXU and the `Z22` profile the candidate roster profile extends. |
-| [AIRA Guidance for HL7 Acknowledgement Messages to Support Interoperability](https://repository.immregistries.org/resource/guidance-for-hl7-acknowledgement-messages-to-support-interoperability/) | Current acknowledgment guidance applied in [Acknowledgments](#acknowledgments). |
-| [AIRA Acknowledgment (ACK) Messaging Updated Specifications and Guidance](https://repository.immregistries.org/resource/tab-resources/) | Updated acknowledgment direction the candidate profile must remain compatible with. |
-| [School Data Exchange, InteropHub topic 37](https://informatics.immregistries.org/hub/es/topic/37) | Broader exchange between IIS and schools. This topic is one part of it. |
-| [Vaccine Exemptions and Deferrals Topic Reference](https://immregistries.github.io/vaccine-exemptions-and-deferrals/latest/) | Defines exemption information. Its relationship to roster messages is open ([OQ-11](#open-questions)). |
-| [HL7 v2.5.1 School Roster Reporting, InteropHub topic 77](https://informatics.immregistries.org/hub/es/topic/77) | Community coordination, meetings, and discussion for this topic. |
+  grade, covered by
+  [School Data Exchange, InteropHub topic 37](https://informatics.immregistries.org/hub/es/topic/37).
+- The meaning or representation of vaccine exemptions, covered by the
+  [Vaccine Exemptions and Deferrals Topic Reference](https://immregistries.github.io/vaccine-exemptions-and-deferrals/latest/).
+- How an IIS matches patients or stores, applies, or keeps a history of
+  roster information (not covered by any current topic).
+- How a school-side system produces source extracts or converts them to HL7
+  (not covered by any current topic).
+- Who may send or receive roster information, or how exchanged information is
+  used, disclosed, or protected (not covered by any current topic).
+- Transport and authentication, which are defined nationally; roster messages
+  use the transport and authentication an IIS already uses for VXU
+  submissions (not covered by any current topic).
 
 ---
 
@@ -514,6 +529,22 @@ agrees them.
 
 ---
 
+# Related Work {#related-work}
+
+This topic extends the national immunization messaging guide, applies AIRA's
+acknowledgment guidance, and is one part of broader school data exchange.
+
+| Work | Relationship to this work |
+|---|---|
+| [HL7 Version 2.5.1 Implementation Guide for Immunization Messaging, Release 1.5, and addendum](https://www.cdc.gov/iis/technical-guidance/hl7.html) | Base guide. Defines VXU and the `Z22` profile the candidate roster profile extends. |
+| [AIRA Guidance for HL7 Acknowledgement Messages to Support Interoperability](https://repository.immregistries.org/resource/guidance-for-hl7-acknowledgement-messages-to-support-interoperability/) | Current acknowledgment guidance applied in [Acknowledgments](#acknowledgments). |
+| [AIRA Acknowledgment (ACK) Messaging Updated Specifications and Guidance](https://repository.immregistries.org/resource/tab-resources/) | Updated acknowledgment direction the candidate profile must remain compatible with. |
+| [School Data Exchange, InteropHub topic 37](https://informatics.immregistries.org/hub/es/topic/37) | Broader exchange between IIS and schools. This topic is one part of it. |
+| [Vaccine Exemptions and Deferrals Topic Reference](https://immregistries.github.io/vaccine-exemptions-and-deferrals/latest/) | Defines exemption information. Its relationship to roster messages is open ([OQ-11](#open-questions)). |
+| [HL7 v2.5.1 School Roster Reporting, InteropHub topic 77](https://informatics.immregistries.org/hub/es/topic/77) | Community coordination, meetings, and discussion for this topic. |
+
+---
+
 # Appendix: Working Decisions and Open Questions
 
 This appendix consolidates the working decisions on the topic and the
@@ -526,14 +557,14 @@ community has not yet reviewed them. Details are in the linked sections.
 
 | ID | Working decision | Basis |
 |---|---|---|
-| WD-1 | The topic concerns reporting roster information from school-side systems to an IIS using HL7 v2.5.1 ([scope](#what-this-topic-covers)). | Topic definition |
+| WD-1 | The topic concerns reporting roster information from school-side systems to an IIS using HL7 v2.5.1 ([scope](#scope)). | Topic definition |
 | WD-2 | Immunization Messaging Release 1.5 is the base guide; roster reporting is an explicit extension of it ([Message Profile](#message-profile)). | Earlier design work |
 | WD-3 | A message reporting roster information and no immunization is a roster-only VXU using the base guide's no-vaccination structure ([structure](#message-structure)). | Earlier design work; validator testing |
 | WD-4 | The submitting organization and the individual school are separate concepts ([Organizations](#submitting-organization-and-school)). | Earlier design work |
 | WD-5 | An education-assigned student identifier supplements ordinary patient identifiers ([identifier](#education-assigned-student-identifier)). | Earlier design work |
 | WD-6 | Formal conformance starts at the HL7 message; source extracts and internal IIS behavior are outside the candidate profile ([Conformance](#processing-and-conformance)). | Earlier design work |
 | WD-7 | An acknowledgment confirms only the processing level it reports ([outcomes](#receipt-acknowledgment-matching-and-application)). | Earlier design work; AIRA acknowledgment guidance |
-| WD-8 | Exemption information is defined in its own Topic Reference and not repeated here ([scope](#what-this-topic-does-not-cover)). | Topic boundary |
+| WD-8 | Exemption information is defined in its own Topic Reference and not repeated here ([scope](#scope)). | Topic boundary |
 | WD-9 | Roster information is an addition to the VXU: anything a VXU can do, it can do with roster information included, including reporting immunizations ([structure](#message-structure)). | Topic direction |
 
 ## Open questions

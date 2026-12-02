@@ -12,7 +12,6 @@ resource-path:
 format:
   docx:
     toc: true
-    reference-doc: process/templates/word/aira-reference-document.docx
   html:
     toc: true
     embed-resources: true

@@ -90,6 +90,8 @@ Each candidate requirement maps to at least one planned test. Requirements are
 not yet normative; `SHALL` and `SHOULD` are not used until the community
 agrees them.
 
+<!-- row-anchors -->
+
 | ID | Candidate requirement | Target | Planned test |
 |---|---|---|---|
 | CR-1 | The message is a VXU conforming to Release 1.5 `Z22` except for the roster extensions. | Message | Baseline and candidate examples validated |

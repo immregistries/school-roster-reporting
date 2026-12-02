@@ -5,7 +5,9 @@ date: last-modified
 date-format: "MMMM YYYY"
 ---
 
-{{< include content/00-status-and-scope.md >}}
+{{< include content/00-executive-summary.md >}}
+
+{{< include content/00-scope.md >}}
 
 {{< include content/01-use-cases-and-exchange.md >}}
 
@@ -14,5 +16,7 @@ date-format: "MMMM YYYY"
 {{< include content/03-message-profile.md >}}
 
 {{< include content/04-processing-and-conformance.md >}}
+
+{{< include content/05-related-work.md >}}
 
 {{< include content/90-working-decisions.md >}}

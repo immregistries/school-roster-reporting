@@ -32,6 +32,8 @@ student's roster information as information about the patient.
 Each use case states what the exchange must convey. How the message conveys
 it is open where shown.
 
+<!-- row-anchors -->
+
 | ID | Use case | What the exchange must convey | Open |
 |---|---|---|---|
 | UC-1 | A student is reported for the first time | Patient identity, school, grade, and education-assigned identifier | — |

@@ -30,7 +30,7 @@ data exchange belongs to
 [InteropHub topic 37](https://informatics.immregistries.org/hub/es/topic/37),
 and exemptions to the
 [Vaccine Exemptions and Deferrals](https://immregistries.github.io/vaccine-exemptions-and-deferrals/latest/)
-Topic Reference. See [Status and Scope](content/00-status-and-scope.md).
+Topic Reference. See [Scope](content/00-scope.md).
 
 ## Community coordination
 

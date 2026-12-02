@@ -8,22 +8,26 @@ community has not yet reviewed them. Details are in the linked sections.
 
 ## Working decisions
 
+<!-- row-anchors -->
+
 | ID | Working decision | Basis |
 |---|---|---|
-| WD-1 | The topic concerns reporting roster information from school-side systems to an IIS using HL7 v2.5.1 ([scope](#what-this-topic-covers)). | Topic definition |
+| WD-1 | The topic concerns reporting roster information from school-side systems to an IIS using HL7 v2.5.1 ([scope](#scope)). | Topic definition |
 | WD-2 | Immunization Messaging Release 1.5 is the base guide; roster reporting is an explicit extension of it ([Message Profile](#message-profile)). | Earlier design work |
 | WD-3 | A message reporting roster information and no immunization is a roster-only VXU using the base guide's no-vaccination structure ([structure](#message-structure)). | Earlier design work; validator testing |
 | WD-4 | The submitting organization and the individual school are separate concepts ([Organizations](#submitting-organization-and-school)). | Earlier design work |
 | WD-5 | An education-assigned student identifier supplements ordinary patient identifiers ([identifier](#education-assigned-student-identifier)). | Earlier design work |
 | WD-6 | Formal conformance starts at the HL7 message; source extracts and internal IIS behavior are outside the candidate profile ([Conformance](#processing-and-conformance)). | Earlier design work |
 | WD-7 | An acknowledgment confirms only the processing level it reports ([outcomes](#receipt-acknowledgment-matching-and-application)). | Earlier design work; AIRA acknowledgment guidance |
-| WD-8 | Exemption information is defined in its own Topic Reference and not repeated here ([scope](#what-this-topic-does-not-cover)). | Topic boundary |
+| WD-8 | Exemption information is defined in its own Topic Reference and not repeated here ([scope](#scope)). | Topic boundary |
 | WD-9 | Roster information is an addition to the VXU: anything a VXU can do, it can do with roster information included, including reporting immunizations ([structure](#message-structure)). | Topic direction |
 
 ## Open questions
 
 Each question needs discussion before the affected text is settled. Questions
 that belong to a related topic are referred there rather than answered here.
+
+<!-- row-anchors -->
 
 | ID | Question | Sources in tension | Status |
 |---|---|---|---|
